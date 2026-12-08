@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>الطقس — نسخة ثابتة على GitHub Pages</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="wrap">
+
+    <header class="head">
+      <h1>الطقس — نسخة ثابتة</h1>
+      <p>
+        الصفحة دي ملفات ثابتة (HTML و CSS و JS) على GitHub Pages. مافيهاش سيرفر،
+        ومافيهاش أي مفتاح. الأرقام اللي تحت جاية من ملف <code>data/weather.json</code>
+        اللي بيتبني لوحده بواسطة GitHub Actions، والـ Actions هي اللي بتكلّم OpenWeather بالمفتاح.
+      </p>
+    </header>
+
+    <section class="card">
+      <h2>حالة المفتاح</h2>
+      <ul id="info" class="info"><li>بنجيب…</li></ul>
+    </section>
+
+    <section id="cities" class="grid"></section>
+
+    <section class="card">
+      <h2>إزاي المفتاح فضل بره المتصفح</h2>
+      <ol class="steps">
+        <li>الـ workflow بيقرا <code>WEATHER_API_KEY</code> من Secrets الريبو، جوه الـ runner بس.</li>
+        <li>سكربت <code>scripts/build-static.js</code> بيكلّم OpenWeather من الـ runner.</li>
+        <li>بيكتب النتيجة في <code>data/weather.json</code> — بيانات طقس، مش مفتاح.</li>
+        <li>GitHub Pages بينشر الملفات دي، والمتصفح بيقرا الـ JSON بس.</li>
+      </ol>
+      <p class="hint">
+        افتح <b>View Source</b> وابحث عن المفتاح. مش هتلاقيه — بالظبط زي النسخة اللي
+        بتشتغل على سيرفر محلي.
+      </p>
+    </section>
+
+    <footer class="foot">
+      <p id="gen"></p>
+      <p>
+        النسخة اللي على سيرفر محلي موجودة في <code>public/</code> وبتشتغل بـ <code>npm start</code>.
+        الاتنين بيستخدموا نفس الـ secret، ونفس القاعدة: المفتاح ما بيوصلش للمتصفح.
+      </p>
+    </footer>
+
+  </main>
+  <script src="./app.js"></script>
+</body>
+</html>
