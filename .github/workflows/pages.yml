@@ -1,0 +1,63 @@
+# ============================================================
+#  .github/workflows/pages.yml
+#  بينشر الموقع كملفات ثابتة على GitHub Pages.
+#
+#  الفكرة: المفتاح بيتقرا هنا جوه الـ runner بس، والسكربت بيكلّم
+#  OpenWeather، وبيكتب النتيجة في data/weather.json.
+#  اللي بينزل على Pages ملفات ثابتة — مافيهاش أي مفتاح.
+# ============================================================
+
+name: نشر الموقع
+
+on:
+  push:
+    branches: [main]   # أي push على main بينشر نسخة جديدة
+  schedule:
+    - cron: '17 */3 * * *'  # وكمان كل 3 ساعات، عشان البيانات تفضل حديثة
+  workflow_dispatch:        # وكمان بإيدك من تبويب Actions
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: نجيب الكود
+        uses: actions/checkout@v4
+
+      - name: نجهز Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: نبني الموقع (جلب الطقس من OpenWeather)
+        env:
+          WEATHER_API_KEY: ${{ secrets.WEATHER_API_KEY }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: node scripts/build-static.js
+
+      - name: نجهز Pages
+        uses: actions/configure-pages@v5
+
+      - name: نرفع الملفات الثابتة
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: ننشر
+        id: deployment
+        uses: actions/deploy-pages@v4
