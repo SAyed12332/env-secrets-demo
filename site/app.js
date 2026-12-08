@@ -14,6 +14,13 @@ function addLine(text) {
   infoList.appendChild(li);
 }
 
+function addStatus(ok, text) {
+  const li = document.createElement('li');
+  li.appendChild(el('span', 'dot ' + (ok ? 'ok' : 'warn')));
+  li.appendChild(document.createTextNode(text));
+  infoList.appendChild(li);
+}
+
 function el(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -60,7 +67,10 @@ async function load() {
     if (!res.ok) throw new Error('HTTP ' + res.status + ' على data/weather.json');
     const data = await res.json();
 
-    addLine(data.key_present ? '✅ المفتاح موجود في GitHub Secrets' : '⚠️ مفيش مفتاح في الـ Secrets (بيانات تجريبية)');
+    addStatus(
+      data.key_present,
+      data.key_present ? 'المفتاح موجود في GitHub Secrets' : 'مفيش مفتاح في الـ Secrets (بيانات تجريبية)'
+    );
     addLine('المصدر: ' + (data.source || 'GitHub Actions'));
     addLine('المفتاح ما دخلش المتصفح: الصفحة بتقرا ملف JSON جاهز بس');
 
