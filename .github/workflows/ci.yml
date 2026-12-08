@@ -1,0 +1,45 @@
+# ============================================================
+#  .github/workflows/ci.yml
+#  ده الملف اللي بيخلي GitHub يشغّل الكود بتاعك.
+#  أهم سطرين فيه:
+#    env:  WEATHER_API_KEY: ${{ secrets.WEATHER_API_KEY }}
+#  يعني: هات قيمة الـ Secret اللي اسمها WEATHER_API_KEY وحطها
+#  في متغير بيئة اسمه WEATHER_API_KEY جوه الـ job ده بس.
+#  الكود بتاعك مش هيعرف الفرق بينها وبين اللي في ملف .env.
+# ============================================================
+
+name: فحص المفتاح
+
+on:
+  push:              # بيشتغل مع كل push
+  workflow_dispatch: # وكمان تقدر تشغله بإيدك من تبويب Actions
+
+jobs:
+  check-key:
+    runs-on: ubuntu-latest
+
+    # المفتاح بيتحط هنا، مش في الكود ومش في الريبو
+    env:
+      WEATHER_API_KEY: ${{ secrets.WEATHER_API_KEY }}
+
+    steps:
+      - name: نجيب الكود من الريبو
+        uses: actions/checkout@v4
+
+      - name: نجهز Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: نتأكد إن المفتاح وصل
+        run: node scripts/check-env.js
+
+      - name: نشغّل السيرفر ونختبره
+        run: |
+          node server.js &
+          sleep 2
+          echo "--- /api/info ---"
+          curl -s http://localhost:3000/api/info
+          echo ""
+          echo "--- الصفحة الرئيسية ---"
+          curl -s -o /dev/null -w "HTTP %{http_code}\n" http://localhost:3000/

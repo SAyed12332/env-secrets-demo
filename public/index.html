@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مثال: المفتاح من متغير بيئة</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="wrap">
+
+    <header class="head">
+      <h1>مفتاح من متغير بيئة</h1>
+      <p>
+        الصفحة دي بتكلّم سيرفر صغير، والسيرفر هو اللي معاه المفتاح.
+        المتصفح بيطلب من سيرفرنا، وسيرفرنا هو اللي بيروح لـ OpenWeather بالمفتاح.
+      </p>
+    </header>
+
+    <section class="card">
+      <h2>حالة المفتاح على السيرفر</h2>
+      <ul id="info" class="info"><li>بنجيب الحالة…</li></ul>
+    </section>
+
+    <section class="card">
+      <h2>جرّب الطقس</h2>
+      <div class="row">
+        <input id="city" value="المنصورة" aria-label="المدينة">
+        <button id="go" type="button">هات الطقس</button>
+      </div>
+      <div id="result" class="result" aria-live="polite"></div>
+    </section>
+
+    <footer class="foot">
+      <p>
+        افتح <b>View Source</b> وابحث عن المفتاح. مش هتلاقيه.
+        الكود اللي بيوصل للمتصفح مافيهوش ولا حرف من المفتاح.
+      </p>
+    </footer>
+
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "github-env-secrets-example",
+  "version": "1.0.0",
+  "private": true,
+  "description": "مثال تعليمي: إزاي تقرا مفتاح من متغير بيئة محليًا وعلى GitHub Actions",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node scripts/check-env.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
